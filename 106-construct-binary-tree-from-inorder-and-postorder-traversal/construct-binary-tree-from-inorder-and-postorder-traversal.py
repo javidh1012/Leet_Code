@@ -5,14 +5,16 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def buildTree(self, inorder: List[int], postorder: List[int]) -> Optional[TreeNode]:
+    def buildTree(self, inorder: list[int], postorder: list[int]) -> TreeNode | None:
         if not inorder or not postorder:
             return None
-        root_val = postorder.pop()
-        root = TreeNode(root_val)
-        pos = inorder.index(root_val)
-        
-        root.right = self.buildTree(inorder[pos+1:],postorder)
-        root.left = self.buildTree(inorder[:pos],postorder)
 
+        root = TreeNode(postorder[-1])
+        mid = inorder.index(postorder[-1])
+        root.left = self.buildTree(inorder[:mid],postorder[0:mid])
+        root.right = self.buildTree(inorder[mid+1:],postorder[mid:-1])
         return root
+        
+
+
+# How does the size of the left subtree in inorder determine the exact slice boundaries for postorder?
