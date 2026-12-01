@@ -6,13 +6,16 @@
 #         self.right = right
 class Solution:
     def sumNumbers(self, root: TreeNode | None) -> int:
-        def dfs(node,curval):
+        def dfs(node,char):
             if not node:
                 return 0
-            curval = curval*10+node.val
-            if not node.left and not node.right:
-                return curval
+            char+=str(node.val)
 
-            return dfs(node.left,curval) + dfs(node.right,curval)
-        return dfs(root, 0)
-        
+            if not node.left and not node.right:
+                return int(char)
+
+            return dfs(node.left,char) + dfs(node.right,char)
+        return dfs(root,'')
+
+#    \
+#    How can you adjust the base case so that missing children contribute zero instead of causing a type error?
