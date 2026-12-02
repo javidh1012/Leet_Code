@@ -6,6 +6,8 @@
 #         self.right = right
 class Solution:
     def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
+        if not root:
+            return []
         q = collections.deque([root])
         res = []
         while q:
