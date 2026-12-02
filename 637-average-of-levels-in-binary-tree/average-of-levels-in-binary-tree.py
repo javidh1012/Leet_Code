@@ -5,27 +5,21 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def averageOfLevels(self, root: Optional[TreeNode]) -> List[float]:
-        q = deque([root])
+    def averageOfLevels(self, root: TreeNode | None) -> list[float]:
+        q = collections.deque([root])
         res = []
-
         while q:
-            q_size = len(q)
+            qLen = len(q)
             sum_level = 0
-            for i in range(q_size):
+            for i in range(qLen):
                 node = q.popleft()
-                sum_level+=node.val
+                if node:
+                    sum_level += node.val
                 if node.left:
                     q.append(node.left)
                 if node.right:
                     q.append(node.right)
-
-            res.append(sum_level/q_size)
-
+            res.append(sum_level/qLen)
         return res
-
-
-
-
-
+            
         
