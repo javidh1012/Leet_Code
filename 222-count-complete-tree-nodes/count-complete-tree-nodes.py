@@ -5,22 +5,19 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def countNodes(self, root: Optional[TreeNode]) -> int:
+    def countNodes(self, root: TreeNode | None) -> int:
         if not root:
-            return 0
-        left_height = self.get_height(root.left)
-        right_height = self.get_height(root.right)
-
+            return 0 
+        left_height = self.height(root.left)
+        right_height = self.height(root.right)
         if left_height == right_height:
             return (2**left_height) + self.countNodes(root.right)
         else:
             return (2**right_height) + self.countNodes(root.left)
-
-
-    def get_height(self,node):
+    def height(self,node):
         height = 0
         while node:
-            height +=1
+            height+=1
             node = node.left
         return height
-        
+
