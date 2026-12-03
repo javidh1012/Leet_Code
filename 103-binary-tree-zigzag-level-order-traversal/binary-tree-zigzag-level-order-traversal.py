@@ -5,22 +5,22 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def zigzagLevelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:
-        q = deque([root] if root else [])
+    def zigzagLevelOrder(self, root: TreeNode | None) -> list[list[int]]:
+        if not root:
+            return []
+        q = deque([root])
         res = []
-
         while q:
-            level = []
+            level =[]
             for i in range(len(q)):
-                node = q.popleft()
+                node = q. popleft()
                 level.append(node.val)
                 if node.left:
                     q.append(node.left)
                 if node.right:
                     q.append(node.right)
-            level = list(reversed(level)) if len(res) %2 else level
-            res.append(level)
-            
+            if len(res) % 2:
+                res.append(level[::-1])
+            else:
+                res.append(level)
         return res
-        
-        
