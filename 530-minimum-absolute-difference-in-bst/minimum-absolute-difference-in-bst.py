@@ -6,18 +6,25 @@
 #         self.right = right
 class Solution:
     def getMinimumDifference(self, root: Optional[TreeNode]) -> int:
-        prev,res = None,float("inf")
+        prev = None
+        minDiff = float('inf')
 
-        def dfs(node):
-            if not node:
-                return None
+        def inorder(node):
+            nonlocal prev, minDiff
 
-            dfs(node.left)
-            nonlocal prev,res 
-            if prev:
-                res = min(res,node.val-prev.val)
-            prev = node
-            dfs(node.right)
-        dfs(root)
+            if node is None:
+                return
 
-        return res
+            inorder(node.left)
+            cur = node.val
+            if prev is None:
+                prev = cur
+            else:
+                diff = abs(prev - cur)
+                minDiff = min(minDiff,diff)
+                prev = cur
+            inorder(node.right)
+
+        inorder(root)
+        return minDiff
+
