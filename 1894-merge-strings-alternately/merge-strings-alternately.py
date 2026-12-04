@@ -7,10 +7,7 @@ class Solution:
             res+=word2[pt2]
             pt1+=1
             pt2+=1
-        if len(word1) > len(word2):
-            res += word1[pt1:]
-        else:
-            res += word2[pt2:]
+        res += word1[pt1:] if len(word1) > len(word2) else word2[pt2:]
 
         return res
 
