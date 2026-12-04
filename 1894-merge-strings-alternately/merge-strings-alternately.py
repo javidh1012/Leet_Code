@@ -1,16 +1,17 @@
 class Solution:
     def mergeAlternately(self, word1: str, word2: str) -> str:
-        i,j=0,0
+        pt1,pt2=0,0
+        res=''
+        for i in range(min(len(word1),len(word2))):
+            res+=word1[pt1]
+            res+=word2[pt2]
+            pt1+=1
+            pt2+=1
+        if len(word1) > len(word2):
+            res += word1[pt1:]
+        else:
+            res += word2[pt2:]
 
-        res = []
+        return res
 
-        while i < len(word1) and j < len(word2):
-            res.append(word1[i])
-            res.append(word2[j])
-            i+=1
-            j+=1
-
-        res.append(word1[i:])
-        res.append(word2[j:])
-
-        return ''.join(res)
+        
