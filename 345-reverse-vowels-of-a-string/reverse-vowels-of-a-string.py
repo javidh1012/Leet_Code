@@ -1,9 +1,6 @@
 class Solution:
     def reverseVowels(self, s: str) -> str:
-        vowles = []
-        for char in s:
-            if char.lower() in ['a','e','i','o','u']:
-                vowles.append(char)
+        vowles = [char for char in s if char.lower() in ['a','e','i','o','u']]
         LenVowles = len(vowles)-1
         res = []
         for i in range(len(s)):
